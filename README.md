@@ -56,6 +56,10 @@ With your own compatible Node.js, npm and Git, you can run `node setup.mjs` in t
 
 </details>
 
+## Comparing an improvement
+
+Sana-retake records a baseline and repeats the same checks on the changed version. Ask for a deep review to cover the affected workflow across components, including failures and recovery. For visible changes, compare matched screenshots or media samples. See the [comparison guide](skills/sana-retake/references/comparison.md). Results describe the cases actually tested.
+
 ## What to ask
 
 | Request | What the agent should do |

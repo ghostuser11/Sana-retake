@@ -7,7 +7,9 @@ description: "Build, debug and review code and UI, design brands and 3D scenes, 
 
 Use the user's language and requested scope. Check context first. Decide minor or delegated details. Ask only for a missing essential or consequential choice, with a recommendation when useful. Drop resolved branches. For connected decisions see [interview](references/interview.md).
 
-For trivial work proceed directly. Otherwise pick one guide by deliverable.
+For trivial work proceed directly. Otherwise start with the deliverable guide. Use every relevant capability across disciplines on demand. Load only the needed excerpts.
+
+When improving existing work, follow [before and after](references/comparison.md). Capture the baseline first. Repeat identical checks after changes, fix regressions and show evidence. For a maximum-depth request, cover the full affected workflow including failure, recovery and handoffs.
 
 [Code](references/code.md) · [Design](references/interface.md) · [Animation and 3D](references/motion.md) · [Story](references/direction.md) · [Film and sound](references/edit.md)
 
