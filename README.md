@@ -42,8 +42,4 @@ The optional [rough-cut helper](skills/sana-retake/references/assembly.md) needs
 
 The optional [library lookup](skills/sana-retake/references/library.md) can search a separate local index. All built-in guides work without it. No third-party skill collection is bundled.
 
-## Credits
-
-The interview approach draws on [Matt Pocock’s Grill Me and Grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling). Installation uses the [Skills CLI](https://github.com/vercel-labs/skills).
-
 [Instagram · @kalzhan.erkebulan](https://www.instagram.com/kalzhan.erkebulan/)
