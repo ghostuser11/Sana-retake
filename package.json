@@ -1,11 +1,11 @@
 {
   "name": "sana-retake",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "One creative and engineering skill for Codex and Claude Code",
   "author": "kalzhan.erkebulan (https://www.instagram.com/kalzhan.erkebulan/)",
   "repository": "github:ghostuser11/Sana-retake",
   "engines": {"node": ">=22.20.0"},
   "bin": {"sana-retake": "setup.mjs"},
-  "files": ["setup.mjs","python.mjs","uv.json","model.json","toolchain.json","toolchain-lock.json","skills"]
+  "files": ["setup.mjs","python.mjs","download.mjs","uv.json","model.json","toolchain.json","toolchain-lock.json","skills"]
 }

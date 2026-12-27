@@ -69,7 +69,7 @@ def assemble(plan, out, size):
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         result = Path(tmp)/'rough.mp4'
         run(*args, '-filter_complex',';'.join(graph),'-map','[v]','-map','[a]',
-            '-c:v','libx264','-crf','18','-preset','fast','-c:a','aac','-b:a','192k',
+            '-c:v','libx264','-crf','17','-preset','medium','-c:a','aac','-b:a','256k',
             '-movflags','+faststart',str(result))
         streams = probe(result)['streams']
         if {s['codec_type'] for s in streams} != {'video','audio'} or any(abs(float(s['duration'])-total/30)>.05 for s in streams):

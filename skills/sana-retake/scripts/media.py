@@ -53,10 +53,14 @@ def inspect(path, mode, model=None, language=None):
         command('ffmpeg','-nostdin','-v','error','-protocol_whitelist','file','-i',src,
                 '-vn','-ac','1','-ar','16000','-f','f32le',str(raw))
         audio=np.memmap(raw,dtype='<f4',mode='r')
-        segments,meta=engine.transcribe(audio,language=language,vad_filter=True)
-        rows=[[round(s.start,3),round(s.end,3),s.text.strip()] for s in segments]
+        segments,meta=engine.transcribe(audio,language=language,vad_filter=True,
+            beam_size=5,word_timestamps=True,hallucination_silence_threshold=2.0)
+        rows,words=[],[]
+        for s in segments:
+            rows.append([round(s.start,3),round(s.end,3),s.text.strip()])
+            words.extend([round(w.start,3),round(w.end,3),w.word,round(w.probability,3)] for w in s.words or [])
         del segments,audio
-    return dict(language=meta.language,segments=rows)
+    return dict(language=meta.language,segments=rows,words=words,model=Path(model).name)
 
 
 if __name__=='__main__':

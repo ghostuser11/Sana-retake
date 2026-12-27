@@ -85,7 +85,9 @@ with tempfile.TemporaryDirectory() as tmp:
     before=out.read_bytes()
     tool('cut',plan,out,code=1)
     assert before==out.read_bytes()
-    assert json.loads(tool('media','decode',out))['decoded']
+    decoded=json.loads(tool('media','decode',out))
+    assert decoded['decoded'] and {t['codec_name'] for t in decoded['streams']}=={'h264','aac'}
+    assert abs(float(decoded['format']['duration'])-2)<0.05
     cuts=json.loads(tool('media','scenes',out))
     assert cuts['detected']==2 and abs(cuts['first_24_ranges_in_seconds'][1][0]-1)<0.04
     sample=json.loads(tool('media','beats',out))
@@ -97,7 +99,8 @@ with tempfile.TemporaryDirectory() as tmp:
     tempo=json.loads(tool('media','beats',root/'clicks.wav'))
     assert abs(tempo['bpm_estimate']-120)<4,tempo
     tool('media','speech',out,'--language','en','--output',root/'speech.json')
-    assert 'segments' in json.loads((root/'speech.json').read_text())
+    speech=json.loads((root/'speech.json').read_text())
+    assert speech['model']=='large-v3' and 'words' in speech and 'segments' in speech
     print('PASS assembly, overwrite protection, decode, scene timing, beat and speech execution')
     site=root/'site'
     site.mkdir()

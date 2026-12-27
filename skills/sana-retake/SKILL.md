@@ -11,6 +11,6 @@ For trivial work proceed directly. Otherwise pick one guide by deliverable.
 
 [Code](references/code.md) · [Design](references/interface.md) · [Animation and 3D](references/motion.md) · [Story](references/direction.md) · [Film and sound](references/edit.md)
 
-For specialized work run `node "<skill>/scripts/run.mjs" lookup "topic"` with a short topic and optional --area code, ui, design, motion, space, story, edit, film, sound or tools. Without Node see [index](references/library.md). Use [tools](references/runtime.md) if needed. Prefer project dependencies. Read only relevant excerpts.
+Use `~/.sana-retake/portable-v1/node/bin/node` (PowerShell `& "$HOME/.sana-retake/portable-v1/node/node.exe"`) for every Node command below and in guides if installed. Otherwise use system Node. For specialized work run `node "<skill>/scripts/run.mjs" lookup "topic"` with a short topic and optional --area code, ui, design, motion, space, story, edit, film, sound or tools. Without Node see [index](references/library.md). Use [tools](references/runtime.md) if needed. Prefer project dependencies. Read only relevant excerpts.
 
 Preserve originals and permissions. Verify observable results, including failure paths. Report evidence, material assumptions and unchecked limits.

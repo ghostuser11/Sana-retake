@@ -1,8 +1,6 @@
 {
   "private": true,
   "dependencies": {
-    "@ffmpeg-installer/ffmpeg": "1.1.0",
-    "@ffprobe-installer/ffprobe": "2.1.2",
     "playwright": "1.66.1",
     "hyperframes": "0.10.75",
     "remotion": "4.0.551",
@@ -32,5 +30,17 @@
     "postprocessing": "6.39.6",
     "katex": "0.16.22",
     "skills": "1.12.2"
+  },
+  "optionalDependencies": {
+    "@seankit/ffmpeg-darwin-arm64": "9.0.2",
+    "@seankit/ffmpeg-darwin-x64": "9.0.2",
+    "@seankit/ffmpeg-win32-x64": "9.0.2",
+    "@seankit/ffmpeg-linux-x64": "9.0.2",
+    "@seankit/ffmpeg-linux-arm64": "9.0.2",
+    "@seankit/ffprobe-darwin-arm64": "9.0.2",
+    "@seankit/ffprobe-darwin-x64": "9.0.2",
+    "@seankit/ffprobe-win32-x64": "9.0.2",
+    "@seankit/ffprobe-linux-x64": "9.0.2",
+    "@seankit/ffprobe-linux-arm64": "9.0.2"
   }
 }

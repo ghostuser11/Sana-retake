@@ -1,3 +1,4 @@
+import {download} from './download.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -42,21 +43,11 @@ export async function python(root) {
 }
 
 async function model(root) {
-  const dest=path.join(root,'models','tiny');
+  const dest=path.join(root,'models','large-v3');
   const spec=JSON.parse(fs.readFileSync(new URL('./model.json',import.meta.url)));
   fs.mkdirSync(dest,{recursive:true});
-  for (const [name, hash] of Object.entries(spec.files)) {
-    const file=path.join(dest,name);
-    const valid=bytes=>hash.length===64 ?
-      createHash('sha256').update(bytes).digest('hex')===hash :
-      createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===hash;
-    if(fs.existsSync(file)&&valid(fs.readFileSync(file)))continue;
-    console.log('Whisper • '+name);
-    const r=await fetch(spec.source+name,{signal:AbortSignal.timeout(300000)});
-    if(!r.ok)throw Error('Model download failed '+r.status+' for '+name);
-    const bytes=new Uint8Array(await r.arrayBuffer());
-    if(!valid(bytes))throw Error('Invalid model asset '+name);
-    fs.writeFileSync(file+'.part',bytes);
-    fs.renameSync(file+'.part',file);
+  console.log('Whisper large-v3 | Verifying model files (3.09 GB on first install)');
+  for(const [name,info] of Object.entries(spec.files)){
+    await download(spec.source+name,path.join(dest,name),info);
   }
 }
