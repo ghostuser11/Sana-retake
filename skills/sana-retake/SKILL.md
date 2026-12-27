@@ -1,20 +1,16 @@
 ---
 name: sana-retake
-description: "Video editing, motion, storytelling, UI, code, reviews and brief clarification. Монтаж, дизайн, код, бейне өңдеу. Understand natural requests without commands."
+description: "Build, debug and review code and UI, design brands and 3D scenes, animate, write scripts, edit video and audio, clarify briefs. Код, дизайн, монтаж, анимация, сценарий, бейне өңдеу."
 ---
 
 # Sana-retake
 
-Use the user's language. Respect scope, including text or review only.
+Use the user's language and requested scope. Check context first. Decide minor or delegated details. Ask only for a missing essential or consequential choice, with a recommendation when useful. Drop resolved branches. For connected decisions see [interview](references/interview.md).
 
-Use prior answers and check relevant files first. Decide minor reversible details and delegated choices yourself. Preserve originals and authorization boundaries.
+For trivial work proceed directly. Otherwise pick one guide by deliverable.
 
-Ask only for missing essentials, conflicting requirements or decisions that change the outcome. Start with the biggest blocker. For choices, recommend one option briefly so “yes” is unambiguous. Continue independent work.
+[Code](references/code.md) · [Design](references/interface.md) · [Animation and 3D](references/motion.md) · [Story](references/direction.md) · [Film and sound](references/edit.md)
 
-After each answer, drop irrelevant branches. Skip settled questions. Proceed as soon as actionable. For interdependent choices or requested interviews, use [interview](references/interview.md).
+For specialized work run `node "<skill>/scripts/run.mjs" lookup "topic"` with a short topic and optional --area code, ui, design, motion, space, story, edit, film, sound or tools. Without Node see [index](references/library.md). Use [tools](references/runtime.md) if needed. Prefer project dependencies. Read only relevant excerpts.
 
-Open only the guide needed now. Skip for trivial tasks.
-
-[Editing](references/edit.md) · [Story & motion](references/direction.md) · [UI](references/interface.md) · [Code](references/code.md)
-
-Use [library](references/library.md) only for specialist gaps. Verify results. Report material assumptions and limits.
+Preserve originals and permissions. Verify observable results, including failure paths. Report evidence, material assumptions and unchecked limits.

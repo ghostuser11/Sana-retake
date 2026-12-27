@@ -1,45 +1,69 @@
 # Sana-retake
 
-**One skill for Claude Code and Codex.** Describe the result in your own words. Sana-retake checks the material you supplied, asks about decisions that change the outcome, and uses the relevant guide for editing, storytelling, interface design or code.
+**One skill for Claude Code and Codex, with 200 practical techniques across 10 areas.** Describe what you want in your language. The agent checks the material first, asks about decisions that change the result, and looks up one or two relevant techniques at a time.
 
-Created by [@ghostuser11](https://github.com/ghostuser11) · Instagram [@kalzhan.erkebulan](https://www.instagram.com/kalzhan.erkebulan/)
+Created by [@kalzhan.erkebulan](https://www.instagram.com/kalzhan.erkebulan/) · [GitHub @ghostuser11](https://github.com/ghostuser11)
 
-## Install
+## Install the skill and tools
 
-With Node.js, npm and Git available, run this once to install for both Claude Code and Codex across projects.
+Use standard Node.js 24 LTS with npm and Git. Run this once from a terminal.
+
+```sh
+npx -y github:ghostuser11/Sana-retake
+```
+
+This runs the [installer](setup.mjs) from this repository. It sets up the local toolchain, verifies dependencies, then installs the single skill for Claude Code and Codex across projects. Start a new session. No slash command is required. If your agent does not select the skill, mention Sana-retake in your request.
+
+Allow several GB of free space for downloads and caches. The managed runtime occupied about 1.5 GB on an Apple Silicon Mac with Chrome already installed. The full workflow was tested on that platform. Windows x64 and Linux builds depend on available binaries and system browser libraries and have not been verified here.
+
+### What the installer sets up
+
+| Area | Included |
+| --- | --- |
+| Code and web | TypeScript, esbuild, React, Playwright, axe-core, local Git review helper |
+| Motion and rendering | GSAP, Motion, Remotion, HyperFrames, Sharp, KaTeX |
+| 3D | Three.js, React Three Fiber, Drei, Rapier, postprocessing |
+| Video and audio | FFmpeg, ffprobe, OpenCV, PySceneDetect, librosa, SoundFile, OpenTimelineIO, subtitle utilities |
+| Local speech | faster-whisper with the multilingual Tiny model for draft transcripts |
+| Runtime | uv, managed Python 3.12 environments and a Chromium download when no compatible Chrome path is found |
+
+Packages live under `~/.sana-retake/runtime`. Reinstalling refreshes the managed dependencies and the installed skill. Keep your own files outside this directory. No project dependencies, shell startup files or global Python packages are changed. The installer downloads from npm, GitHub, Python package hosts, Hugging Face and, if needed, the Playwright browser CDN. It does not upload your footage.
+
+The guides also cover workflows involving external editors, Blender, Manim, Figma and hosted generation services. Obtain these separately when needed. The installer does not supply accounts, cloud credits, paid applications or provider keys. The bundled techniques describe how to approach a task. They are not 200 standalone applications.
+
+<details>
+<summary>Lightweight install, diagnostics and development</summary>
+
+If you already manage your tools, install the skill alone.
 
 ```sh
 npx -y skills add ghostuser11/Sana-retake -g -a claude-code codex -y
 ```
 
-For just one agent, keep only its name after `-a`. Open a new session. If your agent does not pick the skill automatically, mention **Sana-retake** in your request.
+This second command **skips tool installation**. The guide files work independently. A previous lightweight install can be upgraded using the full command above.
 
-## Try it
+From a checkout, run `node setup.mjs --doctor` for local diagnostics or `node setup.mjs --tools-only` to provision just the runtime. Run `python3 tests/check.py` for routing and Git tests. With the runtime installed, `python3 tests/check.py --full` also builds test media and runs local browser checks.
 
-> Cut three 30-second vertical clips from this interview. Each should make one complete point. Keep the speaker’s qualifications intact.
+</details>
 
-> Собери из этих дублей вайн на 25 секунд. Оставь паузу перед последней репликой.
+## What to ask
 
-> Көліктің өз дыбысын сақтап, 20 секундтық Reels жаса. Стильді өзің таңда.
-
-“Edit my podcast” could mean a full episode or a few highlights. Sana-retake asks which result you want. If you already specified three clips, it moves straight to selecting moments.
-
-## What ships
-
-| Guide | What the agent checks |
+| Request | What the agent should do |
 | --- | --- |
-| [Editing](skills/sana-retake/references/edit.md) | Timing, shot selection, continuity, dialogue, subtitles and export checks across genres |
-| [Story and motion](skills/sana-retake/references/direction.md) | Character decisions, comedy timing, shot continuity and motion comics |
-| [Interface design](skills/sana-retake/references/interface.md) | The primary action, responsive layouts and real interaction states |
-| [Engineering](skills/sana-retake/references/code.md) | Focused changes, failure paths and regression checks |
-| [Interview](skills/sana-retake/references/interview.md) | Which question to ask first and when to stop asking |
+| «CRM пишет “Сохранено” даже после ошибки сервера. Исправь, дизайн не меняй» | Trace the actual write and check rejection, recovery and reload. |
+| “Design a bilingual dashboard for dispatchers” | Start from the operator’s next action. Test long labels, mobile states and keyboard access. |
+| “Animate a 3D product reveal on scroll” | Separate camera motion from object rotation. Check reverse scrolling and reduced motion. |
+| «Дай три идеи для мини-драмы. Пока без сценария» | Deliver three premises without starting production. |
+| «Көліктің дыбысын сақтап, 20 секундтық Reels жаса» | Build a vertical edit around the supplied engine sound. |
 
-The [entry point](skills/sana-retake/SKILL.md) selects guides as needed. The skill uses tools available to your agent. Installing it does not install editors, models or paid services.
+## Explore the ten areas
 
-## Local video assembly
+[Engineering](skills/sana-retake/techniques/code.md) · [Interface QA](skills/sana-retake/techniques/ui.md) · [Visual design](skills/sana-retake/techniques/design.md) · [Motion](skills/sana-retake/techniques/motion.md) · [3D](skills/sana-retake/techniques/space.md) · [Story](skills/sana-retake/techniques/story.md) · [Editing](skills/sana-retake/techniques/edit.md) · [Film genres](skills/sana-retake/techniques/film.md) · [Sound](skills/sana-retake/techniques/sound.md) · [Production tools](skills/sana-retake/techniques/tools.md)
 
-The optional [rough-cut helper](skills/sana-retake/references/assembly.md) needs Python 3.9+, FFmpeg with libx264 and ffprobe on your PATH. It joins up to 32 SDR shots, keeps the full frame with padding and writes a new 30 fps H.264 MP4 with AAC audio. It does not overwrite the source or an existing output. Inspect the timing and sound before publishing.
+The [entry point](skills/sana-retake/SKILL.md) selects a guide and the [interview](skills/sana-retake/references/interview.md) resolves meaningful tradeoffs. Built-in search works offline. No external skill library is required.
 
-The optional [library lookup](skills/sana-retake/references/library.md) can search a separate local index. All built-in guides work without it. No third-party skill collection is bundled.
+## Verification limits
+
+The [tool runner](skills/sana-retake/references/runtime.md) checks changed lines, local previews and media. Git findings are review leads. Automated UI checks cover two viewport sizes. Speech transcripts need review for names, numbers and mixed languages. The [rough-cut helper](skills/sana-retake/references/assembly.md) joins up to 32 synchronous SDR shots into a new H.264 MP4. A successful decode does not establish editorial quality.
 
 [Instagram · @kalzhan.erkebulan](https://www.instagram.com/kalzhan.erkebulan/)
