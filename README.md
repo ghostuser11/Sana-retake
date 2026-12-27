@@ -6,11 +6,13 @@ Created by [@kalzhan.erkebulan](https://www.instagram.com/kalzhan.erkebulan/) ·
 
 ## Install the skill and tools
 
-Use standard Node.js 24 LTS with npm and Git. Run this once from a terminal.
+Use standard Node.js 24 LTS with npm and Git. Run this once in a directory without a Sana-retake checkout (macOS, Linux, PowerShell 7 or Command Prompt).
 
 ```sh
-npx -y github:ghostuser11/Sana-retake
+git clone --depth 1 https://github.com/ghostuser11/Sana-retake.git && node Sana-retake/setup.mjs
 ```
+
+Already cloned this project? From its folder use `git pull --ff-only && node setup.mjs` to update.
 
 This runs the [installer](setup.mjs) from this repository. It sets up the local toolchain, verifies dependencies, then installs the single skill for Claude Code and Codex across projects. Start a new session. No slash command is required. If your agent does not select the skill, mention Sana-retake in your request.
 
