@@ -34,7 +34,7 @@
         $env:Path = "$tools\node;$tools\git\cmd;$savedPath"
         $env:npm_execpath = $null
         $env:GIT_TERMINAL_PROMPT = '0'
-        $revision = '6c6d1bf9dbc0e766589b3ad62c49ab4db5195192'
+        $revision = '3d89eb87e0c3ea0dd99e50bfa3702e299b970405'
         $repo = Join-Path $temp 'repo'
         function Invoke-SanaGit {
             & "$tools\git\cmd\git.exe" @args

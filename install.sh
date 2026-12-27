@@ -54,7 +54,7 @@ install_sana() (
   export GIT_TERMINAL_PROMPT=0
   unset npm_execpath GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
   cd "$tmp"
-  revision=6c6d1bf9dbc0e766589b3ad62c49ab4db5195192
+  revision=3d89eb87e0c3ea0dd99e50bfa3702e299b970405
   git init -q repo
   cd repo
   git fetch -q --depth=1 https://github.com/ghostuser11/Sana-retake.git "$revision"
